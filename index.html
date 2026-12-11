@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+
+<html lang="az">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RESHAD CYBER SECURITY</title>
+
+<style>
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    background: #061426;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+}
+
+header {
+
+    padding: 25px 8%;
+
+    background: #0b1e35;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+position: sticky;
+}
+z-index: 1000;
+border-bottom: 1px solid #00bfff;
+box-shadow: 0 4px 20px rgba(0, 191, 255, 0.15);
+backdrop-filter: blur(12px);
+top: 0;
+
+.logo {
+
+    color: #00d9ff;
+
+    font-size: 23px;
+
+    font-weight: bold;
+
+}
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    margin-left: 18px;
+
+}
+
+nav a:hover {
+
+    color: #00d9ff;
+
+}
+
+.hero {
+
+    text-align: center;
+
+    padding: 110px 20px;
+
+}
+
+.hero h1 {
+
+    color: #00d9ff;
+
+    font-size: 42px;
+
+    margin-bottom: 20px;
+
+}
+
+.hero p {
+
+    color: #b7c9dc;
+
+    font-size: 18px;
+
+    margin-bottom: 30px;
+
+}
+
+button {
+
+    background: #00bde9;
+
+    color: #061426;
+
+    border: none;
+
+    padding: 14px 30px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+button:hover {
+
+    background: white;
+
+}
+
+section {
+
+    padding: 55px 8%;
+
+    text-align: center;
+
+}
+
+h2 {
+
+    color: #00d9ff;
+
+    margin-bottom: 30px;
+
+}
+
+.cards {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+.card {
+
+    background: #102943;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    width: 260px;
+
+    border: 1px solid #164c70;
+
+}
+
+.card h3 {
+
+    color: #00d9ff;
+
+    margin-bottom: 15px;
+
+}
+
+.card p {
+
+    color: #c2d2e1;
+
+    line-height: 1.6;
+
+}
+<section id="cyber-quiz">
+
+    <h2>🧠 Kibertəhlükəsizlik Bilik Testi</h2>
+
+    <p id="question">1. Güclü şifrə necə olmalıdır?</p>
+
+    <div id="answers">
+
+        <button onclick="answer(0)">123456</button>
+
+        <button onclick="answer(1)">Uzun və fərqli simvollu</button>
+
+        <button onclick="answer(0)">ad123</button>
+
+    </div>
+
+    <p id="quiz-result"></p>
+
+    <p id="quiz-score"></p>
+
+    <button id="next-btn" onclick="nextQuestion()" style="display:none">
+
+        Növbəti sual
+
+    </button>
+
+</section>
+
+<style>
+
+#cyber-quiz {
+
+    text-align: center;
+
+    padding: 50px 15px;
+
+}
+
+#answers button {
+
+    display: block;
+
+    margin: 12px auto;
+
+    width: 260px;
+
+}
+
+#quiz-result {
+
+    color: #00d9ff;
+
+    margin: 20px;
+
+}
+
+</style>
+
+<script>
+
+const questions = [
+
+    {
+
+        q: "1. Güclü şifrə necə olmalıdır?",
+
+        a: ["123456", "Uzun və fərqli simvollu", "ad123"],
+
+        correct: 1
+
+    },
+
+    {
+
+        q: "2. Fişinq nədir?",
+
+        a: ["Saxta mesajla məlumat oğurlama cəhdi", "Kompüter oyunu", "İnternet sürəti"],
+
+        correct: 0
+
+    },
+
+    {
+
+        q: "3. HTTPS nəyi təmin etməyə kömək edir?",
+
+        a: ["Ekranın parlaqlığını", "Məlumatların şifrələnməsini", "Kompüterin sürətini"],
+
+        correct: 1
+
+    },
+
+    {
+
+        q: "4. İki mərhələli doğrulama nədir?",
+
+        a: ["İki hesab açmaq", "İki telefon almaq", "Əlavə giriş təsdiqi"],
+
+        correct: 2
+
+    },
+
+    {
+
+        q: "5. Şübhəli link görəndə nə etməlisən?",
+
+        a: ["Dərhal açmaq", "Açmadan yoxlamaq", "Hamıya göndərmək"],
+correct: 1
+        
+
+    }
+
+];
+
+let current = 0;
+
+let score = 0;
+
+let answered = false;
+
+function showQuestion() {
+
+    answered = false;
+
+    document.getElementById("question").innerText = questions[current].q;
+
+    document.getElementById("quiz-result").innerText = "";
+
+    document.getElementById("quiz-score").innerText = "";
+
+    document.getElementById("next-btn").style.display = "none";
+
+    const box = document.getElementById("answers");
+
+    box.innerHTML = "";
+
+    questions[current].a.forEach((item, i) => {
+
+        const btn = document.createElement("button");
+
+        btn.innerText = item;
+
+        btn.onclick = () => answer(i);
+
+        box.appendChild(btn);
+
+    });
+
+}
+
+function answer(choice) {
+
+    if (answered) return;
+
+    answered = true;
+
+    if (choice === questions[current].correct) {
+
+        score++;
+
+        document.getElementById("quiz-result").innerText = "Düzgün cavab! 🎉";
+
+    } else {
+
+        document.getElementById("quiz-result").innerText = "Yanlış cavab. Düzgün cavabı öyrən!";
+
+    }
+
+    document.getElementById("quiz-score").innerText =
+
+        "Nəticə: " + score + " / 5";
+
+    document.getElementById("next-btn").style.display = "inline-block";
+
+    document.getElementById("next-btn").innerText =
+
+        current === 4 ? "Nəticəni göstər" : "Növbəti sual";
+
+}
+
+function nextQuestion() {
+
+    if (current === 4) {
+
+        document.getElementById("question").innerText =
+
+            "Test tamamlandı! 🏆";
+
+        document.getElementById("answers").innerHTML = "";
+
+        document.getElementById("quiz-result").innerText =
+
+            "Sənin nəticən: " + score + " / 5";
+
+        document.getElementById("next-btn").innerText = "Yenidən başla";
+
+        document.getElementById("next-btn").onclick = restartQuiz;
+
+        return;
+
+    }
+
+    current++;
+
+    showQuestion();
+
+}
+
+function restartQuiz() {
+
+    current = 0;
+
+    score = 0;
+
+    document.getElementById("next-btn").onclick = nextQuestion;
+
+    showQuestion();
+
+}
+
+showQuestion();
+
+</script>
+<style>
+ footer {
+
+    background: #0b1e35;
+
+    padding: 25px;
+
+    text-align: center;
+
+    color: #9bb4cb;
+
+}
+.snow {
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+
+</head>
+
+  
+
+
+
+<script>
+ const questions = [
+
+ {
+
+  q:"Güclü şifrə necə olmalıdır?",
+
+  a:["123456","Adın","Hərf, rəqəm və simvollar","111111"],
+
+  correct:2
+
+ },
+
+ {
+
+  q:"Phishing nədir?",
+
+  a:["Oyun","Saxta mesajla məlumat oğurluğu","Antivirus","Proqram"],
+
+  correct:1
+
+ },
+
+ {
+
+  q:"Antivirus nə üçün lazımdır?",
+
+  a:["Viruslardan qorunmaq","Oyun oynamaq","Şəkil çəkmək","Musiqi dinləmək"],
+
+  correct:0
+
+ },
+
+ {
+
+  q:"Şübhəli link gəldikdə nə etməliyik?",
+
+  a:["Dərhal açmaq","Dostlara göndərmək","Açmadan yoxlamaq","Şifrə yazmaq"],
+
+  correct:2
+
+ },
+
+ {
+
+  q:"İki mərhələli təsdiqləmə nədir?",
+
+  a:["İki hesab açmaq","Əlavə giriş təhlükəsizliyi","Şifrəni silmək","İnterneti söndürmək"],
+
+  correct:1
+
+ }
+
+];
+
+let current = 0;
+
+let score = 0;
+
+function startQuiz() {
+
+ current = 0;
+
+ score = 0;
+
+ showQuestion();
+
+}
+
+function showQuestion() {
+
+ const q = questions[current];
+
+ document.getElementById("question").innerText =
+
+ "Sual " + (current+1) + "/5: " + q.q;
+
+ document.getElementById("result").innerText = "";
+
+ const area = document.getElementById("answers");
+
+ area.innerHTML = "";
+
+ q.a.forEach((answer, index) => {
+
+  const btn = document.createElement("button");
+
+  btn.innerText = answer;
+
+  btn.onclick = () => checkAnswer(index);
+
+  area.appendChild(btn);
+
+ });
+
+}
+
+function checkAnswer(index) {
+
+ if (index === questions[current].correct) {
+
+  score++;
+
+  document.getElementById("result").innerText = "Düzgün cavab! ✅";
+
+ } else {
+
+  document.getElementById("result").innerText = "Yanlış cavab! ❌";
+
+ }
+
+ current++;
+
+ setTimeout(() => {
+
+  if (current < questions.length) {
+
+   showQuestion();
+
+  } else {
+
+   document.getElementById("question").innerText =
+
+    "Test bitdi! Nəticən: " + score + "/5";
+
+   document.getElementById("answers").innerHTML = "";
+
+  }
+
+ }, 1000);
+
+}
+
+</script>
+<body>
+
+<header>
+
+    <div class="logo">RESHAD CYBER</div>
+
+    <nav>
+
+        <a href="#home">Ana səhifə</a>
+
+        <a href="#about">Haqqımızda</a>
+
+        <a href="#learn">Öyrən</a>
+
+    </nav>
+
+</header>
+
+<div class="hero" id="home">
+<div class="cyber-shield">
+
+    🛡️
+
+</div>
+    <h1>Kibertəhlükəsizlik Dünyası</h1>
+
+    <p>Rəqəmsal dünyanı tanı, məlumatlarını qoru!</p>
+
+    <button onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">
+
+        Başla
+
+    </button>
+
+</div>
+
+<section id="about">
+
+    <h2>Haqqımızda</h2>
+
+    <p>Kibertəhlükəsizliyin əsaslarını birlikdə öyrənirik.</p>
+
+</section>
+
+<section id="learn">
+
+    <h2>Öyrənmə Bölməsi</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Şəbəkə təhlükəsizliyi</h3>
+
+            <p>İnternet və şəbəkələrin qorunması haqqında öyrən.</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Şifrə təhlükəsizliyi</h3>
+
+            <p>Güclü şifrələr və hesabların qorunması.</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Fişinqdən qorunma</h3>
+
+            <p>Saxta mesajları və təhlükəli linkləri tanı.</p>
+
+        </div>
+
+    </div>
+
+</section>
+<section id="password-check">
+
+    <h2>🔐 Şifrə Təhlükəsizliyi</h2>
+
+    <p>Şifrənin təxmini gücünü yoxla.</p>
+
+    <input
+
+        type="password"
+
+        id="password"
+
+        placeholder="Test şifrəsi yaz"
+
+    >
+
+    <button onclick="checkPassword()">
+
+        Yoxla
+
+    </button>
+
+    <p id="result"></p>
+
+</section>
+
+<style>
+.cyber-shield {
+    font-size: 90px;
+    margin: 25px auto;
+    width: 130px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #102943;
+    border: 2px solid #00d9ff;
+    border-radius: 50%;
+    box-shadow: 0 0 25px #00bde9;
+    animation: shieldGlow 2s infinite alternate;
+}
+
+@keyframes shieldGlow {
+    from {
+        box-shadow: 0 0 10px #00bde9;
+        transform: scale(1);
+    }
+    to {
+        box-shadow: 0 0 35px #00d9ff;
+        transform: scale(1.08);
+    }
+}
+#password-check input {
+
+    padding: 14px;
+
+    border-radius: 8px;
+
+    border: 1px solid #00d9ff;
+
+    margin: 15px;
+
+    background: #102943;
+
+    color: white;
+
+}
+
+#password-check button {
+
+    display: block;
+
+    margin: auto;
+
+}
+
+</style>
+
+<script>
+
+function checkPassword() {
+
+    let password = document.getElementById("password").value;
+
+    let result = document.getElementById("result");
+
+    let score = 0;
+
+    if (password.length >= 12) score++;
+
+    if (/[A-Z]/.test(password)) score++;
+
+    if (/[a-z]/.test(password)) score++;
+
+    if (/[0-9]/.test(password)) score++;
+
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    if (password.length === 0) {
+
+        result.innerText = "Şifrə daxil et!";
+
+    } else if (score <= 2) {
+
+        result.innerText = "Zəif şifrə";
+
+    } else if (score <= 4) {
+
+        result.innerText = "Orta şifrə";
+
+    } else {
+
+        result.innerText = "Güclü şifrə!";
+
+    }
+
+}
+
+</script>
+<footer>
+
+    © 2026 RESHAD CYBER SECURITY
+
+</footer>
+<div class="contact">
+
+  <h2>Mənimlə əlaqə</h2>
+
+  <p>
+
+    WhatsApp:
+
+    <a href="https://wa.me/994703074000">
+
+      070-307-40-00
+
+    </a>
+
+  </p>
+
+  <p>
+
+    Gmail:
+
+    <a href="mailto:rashadatrh@gmail.com">
+
+      rashadatrh@gmail.com
+
+    </a>
+
+  </p>
+
+</div>
+<style>
+
+.snowflake {
+
+  position: fixed;
+
+  top: -30px;
+
+  color: white;
+
+  pointer-events: none;
+
+  z-index: 999999;
+
+  text-shadow: 0 0 8px #8edfff;
+
+  animation: snowFall linear forwards;
+
+}
+
+@keyframes snowFall {
+
+  to {
+
+    transform: translateY(110vh) translateX(40px) rotate(360deg);
+
+    opacity: 0.2;
+
+  }
+
+}
+
+</style>
+
+<script>
+
+function makeSnow() {
+
+  const snow = document.createElement("div");
+
+  snow.className = "snowflake";
+
+  snow.textContent = ["❄", "❅", "❆"][
+
+    Math.floor(Math.random() * 3)
+
+  ];
+
+  snow.style.left = Math.random() * 100 + "vw";
+
+  snow.style.fontSize = (12 + Math.random() * 20) + "px";
+
+  const speed = 5 + Math.random() * 8;
+
+  snow.style.animationDuration = speed + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), speed * 1000);
+
+}
+
+setInterval(makeSnow, 120);
+
+</script>
+<section id="quiz">
+
+  <h2>🧠 5 Suallıq Kibertəhlükəsizlik Testi</h2>
+
+  <p id="question">Testə başlamağa hazırsan?</p>
+
+  <div id="answers"></div>
+
+  <p id="result"></p>
+
+  <button onclick="startQuiz()">Testə başla</button>
+
+</section>
+
+<script>
+const quizQuestions = [
+  {
+    q: "Güclü şifrə necə olmalıdır?",
+    a: ["123456", "Adın", "Hərf, rəqəm və simvollar", "111111"],
+    correct: 2
+  },
+  {
+    q: "Phishing nədir?",
+    a: ["Oyun", "Saxta mesajla məlumat oğurluğu", "Antivirus", "Proqram"],
+    correct: 1
+  },
+  {
+    q: "Antivirus nə üçündür?",
+    a: ["Qorunmaq", "Oyun", "Şəkil", "Musiqi"],
+    correct: 0
+  },
+  {
+    q: "Şübhəli link gəldikdə nə etməliyik?",
+    a: ["Açmaq", "Paylaşmaq", "Yoxlamaq", "Şifrə yazmaq"],
+    correct: 2
+  },
+  {
+    q: "İki mərhələli təsdiqləmə nədir?",
+    a: ["İki hesab", "Əlavə giriş təhlükəsizliyi", "Şifrəni silmək", "Oyun"],
+    correct: 1
+  }
+];
+
+
+
+
+function startQuiz() {
+  current = 0;
+  score = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  let q = quizQuestions[current];
+  document.getElementById("question").innerText =
+    "Sual " + (current + 1) + "/5: " + q.q;
+
+  document.getElementById("result").innerText = "";
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  q.a.forEach((answer, i) => {
+    const b = document.createElement("button");
+    b.innerText = answer;
+    b.onclick = () => checkAnswer(i);
+    area.appendChild(b);
+  });
+}
+
+function checkAnswer(i) {
+  if (i === quizQuestions[current].correct) {
+    score++;
+    document.getElementById("result").innerText = "Düzgün cavab! ✅";
+  } else {
+    document.getElementById("result").innerText = "Səhv cavab! ❌";
+  }
+
+  current++;
+
+  setTimeout(() => {
+    if (current < 5) {
+      showQuestion();
+    } else {
+      document.getElementById("question").innerText =
+        "Test bitdi! Nəticə: " + score + "/5";
+      document.getElementById("answers").innerHTML = "";
+    }
+  }, 1000);
+}
+
+
+</script>
+</html>
